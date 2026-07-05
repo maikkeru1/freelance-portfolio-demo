@@ -39,9 +39,10 @@
   .contact-line a{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
 
   .grid{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:24px 0 96px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:24px 0 96px;
   }
-  @media (max-width:820px){ .grid{grid-template-columns:1fr;} }
+  @media (max-width:1080px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:700px){ .grid{grid-template-columns:1fr;} }
 
   .card{
     background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;
@@ -81,6 +82,7 @@
   .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;}
   .tag.violet{background:rgba(124,108,246,0.15);color:#b3a8fb;}
   .tag.green{background:rgba(211,250,153,0.12);color:#d3fa99;}
+  .tag.amber{background:rgba(255,184,41,0.14);color:#ffb829;}
   .card p.desc{font-size:14px;line-height:1.6;color:var(--muted);margin:0;}
   .swatches{display:flex;gap:8px;}
   .swatch{width:20px;height:20px;border-radius:6px;border:1px solid var(--border);}
@@ -101,8 +103,8 @@
 <div class="wrap">
   <header class="hero">
     <div class="kicker">Design &amp; front-end · Portfolio previews</div>
-    <h1>Two ready-made concepts, <span>built to show before we build yours.</span></h1>
-    <p class="lede">Both pages below are fully coded — real layout, real components, real interaction — using two distinct design-token systems as a starting point. Pick the direction closest to your brand and I'll adapt it to your product, copy and imagery.</p>
+    <h1>Three ready-made concepts, <span>built to show before we build yours.</span></h1>
+    <p class="lede">Every page below is fully coded — real layout, real components, real interaction — using distinct design-token systems as a starting point. Pick the direction closest to your brand and I'll adapt it to your product, copy and imagery.</p>
     <p class="contact-line">Freelance UI/UX &amp; front-end · <a href="mailto:1solutionprod@gmail.com">1solutionprod@gmail.com</a></p>
   </header>
 
@@ -157,6 +159,34 @@
         <div class="meta-row">
           <span class="stack">HTML · CSS · JS</span>
           <a class="btn-visit" href="spora-labs/index.html" target="_blank" rel="noopener">
+            View demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="preview" style="background:#000;">
+        <iframe src="halo-cycles/index.html" title="Halo Cycles preview" loading="lazy"></iframe>
+        <a class="open-overlay" href="halo-cycles/index.html" target="_blank" rel="noopener">
+          <span class="open-badge">Open full preview →</span>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="card-title-row">
+          <h2>Halo Cycles</h2>
+          <span class="tag amber">E-commerce / D2C</span>
+        </div>
+        <p class="desc">A dark-void, typography-driven storefront for a direct-to-consumer bike brand — oversized 400-weight headlines, a single violet CTA, ambient particle motion and scroll reveals.</p>
+        <div class="swatches">
+          <span class="swatch" style="background:#000000"></span>
+          <span class="swatch" style="background:#8052ff"></span>
+          <span class="swatch" style="background:#ffb829"></span>
+          <span class="swatch" style="background:#ffffff;border-color:#ccc"></span>
+        </div>
+        <div class="meta-row">
+          <span class="stack">HTML · CSS · JS</span>
+          <a class="btn-visit" href="halo-cycles/index.html" target="_blank" rel="noopener">
             View demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
           </a>
         </div>
