@@ -4,328 +4,370 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spora — Daily rituals, backed by science</title>
-<meta name="description" content="Spora Labs makes clinically-formulated daily supplements presented with a botanical-clinical design language.">
+<meta name="description" content="Spora Labs is a botanical-clinical supplement brand concept: whisper-light typography, forest green, one lime accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;350;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --color-forest:#1c3a13;
-    --color-lime:#d3fa99;
-    --color-sage:#757c5d;
-    --color-olive:#9f995b;
-    --color-eucalyptus:#698e79;
-    --color-snow:#fcfcf7;
-    --color-warm-stone:#eeeee9;
-    --color-frosted:#c4c7c4;
-    --color-ash:#b3b3b3;
-    --color-pewter:#666666;
-    --font-sans:'Raleway',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-    --radius-cards:16px;
-    --radius-large:32px;
-    --radius-full:1000px;
+    --forest:#1c3a13;
+    --lime:#d3fa99;
+    --sage:#757c5d;
+    --olive:#9f995b;
+    --eucalyptus:#698e79;
+    --snow:#fcfcf7;
+    --stone:#eeeee9;
+    --pewter:#666666;
+    --sans:'Inter',ui-sans-serif,system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0;background:var(--color-snow);color:var(--color-forest);
-    font-family:var(--font-sans);font-weight:400;-webkit-font-smoothing:antialiased;
+    margin:0;background:var(--snow);color:var(--forest);font-family:var(--sans);
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    opacity:0;transition:opacity .45s ease;
   }
-  img{max-width:100%;display:block;}
-  a{color:inherit;text-decoration:none;}
-  button{font-family:inherit;cursor:pointer;}
-  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  body.is-loaded{opacity:1;}
+  body.is-leaving{opacity:0;transition:opacity .3s ease;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;cursor:pointer;}
+  button{cursor:pointer;font-family:inherit;}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
 
-  /* ---- Promo banner ---- */
+  /* promo banner */
   .promo{
-    background:var(--color-snow);color:var(--color-forest);height:40px;
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;
-    border-bottom:1px solid var(--color-warm-stone);
+    height:40px;background:var(--snow);border-bottom:1px solid var(--stone);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
   }
-  .promo a{text-decoration:underline;}
+  .promo .pill{background:var(--lime);border-radius:1000px;padding:3px 9px;font-size:11px;}
 
-  /* ---- Nav ---- */
-  nav.mainnav{
-    position:sticky;top:0;z-index:40;background:var(--color-snow);
-    border-bottom:1px solid var(--color-warm-stone);
-  }
-  .nav-inner{
-    display:flex;align-items:center;justify-content:space-between;height:72px;
-  }
-  .brand{font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px;}
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--color-lime);}
-  .nav-links{display:none;gap:32px;font-size:15px;font-weight:400;}
-  @media (min-width:860px){ .nav-links{display:flex;} }
-  .nav-actions{display:flex;align-items:center;gap:12px;}
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(252,252,247,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--stone);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{font-size:22px;font-weight:400;letter-spacing:-.02em;display:flex;align-items:center;gap:3px;}
+  .logo::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--eucalyptus);margin-top:10px;}
+  .nav-links{display:flex;gap:26px;font-size:15px;color:var(--forest);}
+  .nav-links a{opacity:.75;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  @media(max-width:720px){.nav-links{display:none;}}
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    border-radius:var(--radius-full);font-size:16px;font-weight:400;
-    padding:14px 24px;border:0;line-height:1;white-space:nowrap;
+    border-radius:1000px;padding:13px 24px;font-size:15px;font-weight:400;border:1.5px solid transparent;
+    transition:transform .25s var(--ease), background .25s ease, color .25s ease;
   }
-  .btn-sm{padding:10px 20px;font-size:14px;}
-  .btn-primary{background:var(--color-forest);color:var(--color-snow);}
-  .btn-primary:hover{opacity:.9;}
-  .btn-ghost{background:transparent;color:var(--color-forest);border:1.5px solid var(--color-forest);}
-  .btn-ghost:hover{background:var(--color-forest);color:var(--color-snow);}
-  .btn-ghost-inverse{background:transparent;color:var(--color-snow);border:1.5px solid var(--color-snow);}
-  .btn-ghost-inverse:hover{background:var(--color-snow);color:var(--color-forest);}
-  .nav-actions .nav-links-mobile-toggle{
-    display:flex;background:none;border:0;padding:8px;
-  }
-  @media (min-width:860px){ .nav-actions .nav-links-mobile-toggle{display:none;} }
+  .btn:active{transform:scale(.97);}
+  .btn-fill{background:var(--forest);color:var(--snow);}
+  .btn-fill:hover{transform:translateY(-2px);}
+  .btn-line{background:var(--snow);color:var(--forest);border-color:var(--forest);}
+  .btn-line:hover{background:var(--forest);color:var(--snow);}
+  .btn-ghost{background:transparent;color:var(--snow);border-color:var(--snow);}
+  .btn-ghost:hover{background:var(--snow);color:var(--forest);}
 
-  /* ---- Hero ---- */
-  .hero{
-    display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
-    padding:64px 0 80px;
-  }
-  @media (min-width:900px){ .hero{grid-template-columns:1fr 1.1fr;padding:96px 0;} }
-  .hero h1{
-    font-size:clamp(36px,6vw,48px);font-weight:350;line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px;
-  }
-  .hero p{font-size:18px;line-height:1.5;color:var(--color-forest);margin:0 0 32px;max-width:46ch;}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
-  .hero-image{
-    position:relative;border-radius:var(--radius-large);overflow:hidden;aspect-ratio:4/5;
-  }
-  .hero-image img{width:100%;height:100%;object-fit:cover;}
-
-  /* ---- Product code pill ---- */
   .code-pill{
-    display:inline-flex;border:1.5px solid currentColor;border-radius:var(--radius-full);
-    padding:6px 12px;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.015em;
+    display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.02em;
+    border:1.5px solid currentColor;border-radius:1000px;padding:5px 11px;
   }
+  .arrow-link{
+    display:inline-flex;align-items:center;gap:8px;font-size:15px;
+    border-bottom:1.5px solid currentColor;padding-bottom:3px;
+    transition:gap .25s var(--ease);
+  }
+  .arrow-link:hover{gap:14px;}
 
-  /* ---- Dark product section ---- */
-  .dark-section{background:var(--color-forest);color:var(--color-snow);padding:80px 0;}
-  .dark-section .section-head{text-align:center;max-width:640px;margin:0 auto 56px;}
-  .dark-section .section-head h2{font-size:clamp(30px,4vw,40px);font-weight:350;letter-spacing:-0.02em;margin:0 0 12px;}
-  .dark-section .section-head p{font-size:16px;color:rgba(252,252,247,0.75);margin:0;}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 112px);}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;}}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:80px 56px 80px max(24px,calc((100vw - 1200px)/2 + 24px));}
+  @media(max-width:860px){.hero-txt{padding:64px 24px;}}
+  .hero .badge{
+    display:inline-flex;width:fit-content;background:var(--lime);border-radius:1000px;
+    padding:6px 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;
+  }
+  h1{
+    font-size:clamp(40px,5vw,64px);font-weight:300;line-height:1.08;
+    letter-spacing:-.018em;margin:0 0 24px;max-width:15ch;
+  }
+  h1 em{font-style:italic;color:var(--eucalyptus);}
+  .hero p{font-size:18px;font-weight:400;letter-spacing:-.01em;color:var(--pewter);max-width:44ch;margin:0 0 36px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero .badge,.hero h1,.hero p,.hero-cta{opacity:0;transform:translateY(24px);}
+  body.is-loaded .hero .badge{animation:rise .8s var(--ease) .15s forwards;}
+  body.is-loaded .hero h1{animation:rise .9s var(--ease) .3s forwards;}
+  body.is-loaded .hero p{animation:rise .9s var(--ease) .45s forwards;}
+  body.is-loaded .hero-cta{animation:rise .9s var(--ease) .6s forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  .hero-img{position:relative;overflow:hidden;}
+  @media(max-width:860px){.hero-img{min-height:52vw;}}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(1.08);transition:transform 2.4s var(--ease);}
+  body.is-loaded .hero-img img{transform:scale(1);}
+  .hero-img .float{
+    position:absolute;left:28px;bottom:28px;background:rgba(252,252,247,.72);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-radius:16px;padding:16px 20px;max-width:270px;font-size:14px;
+    opacity:0;transform:translateY(16px);
+  }
+  body.is-loaded .hero-img .float{animation:rise .8s var(--ease) .95s forwards;}
+  .hero-img .float b{font-weight:500;display:block;margin-bottom:2px;}
+  .hero-img .float span{color:var(--pewter);font-size:13px;}
 
-  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
-  @media (max-width:1000px){ .product-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:520px){ .product-grid{grid-template-columns:1fr;} }
-  .product-card{border-radius:var(--radius-cards);padding:16px;display:flex;flex-direction:column;gap:14px;}
-  .product-card .code-pill{align-self:flex-start;color:var(--color-snow);}
-  .product-card .p-name{font-size:24px;font-weight:350;margin:0;}
-  .product-card .p-image{border-radius:var(--radius-cards);overflow:hidden;aspect-ratio:1/1;background:rgba(252,252,247,0.06);}
-  .product-card .p-image img{width:100%;height:100%;object-fit:cover;}
-  .product-card .p-price{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(252,252,247,0.7);}
+  /* trust strip */
+  .strip{background:var(--stone);padding:18px 0;overflow:hidden;}
+  .strip-track{display:flex;gap:56px;width:max-content;animation:mq 26s linear infinite;}
+  .strip:hover .strip-track{animation-play-state:paused;}
+  @keyframes mq{to{transform:translateX(-50%);}}
+  .strip span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--forest);white-space:nowrap;display:flex;align-items:center;gap:56px;}
+  .strip span::after{content:'·';color:var(--eucalyptus);}
 
-  /* ---- Sale / product tag badges ---- */
-  .badge-sale{
-    background:var(--color-lime);color:var(--color-forest);border-radius:var(--radius-full);
-    display:inline-block;padding:6px 8px;font-size:12px;font-weight:500;
+  /* products (dark section) */
+  .dark{background:var(--forest);color:var(--snow);padding:112px 0;margin-top:0;}
+  .dark-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap;}
+  h2{font-size:clamp(32px,4vw,44px);font-weight:300;letter-spacing:-.015em;line-height:1.1;margin:0;}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  @media(max-width:1000px){.products{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.products{grid-template-columns:1fr;}}
+  .product .ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;margin:16px 0 18px;}
+  .product .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+  .product:hover .ph img{transform:scale(1.06);}
+  .product .new{
+    position:absolute;top:12px;left:12px;background:rgba(252,252,247,.2);backdrop-filter:blur(6px);
+    color:var(--snow);border-radius:1000px;padding:6px 10px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
   }
-  .badge-tag{
-    position:absolute;top:12px;left:12px;background:rgba(252,252,247,0.2);color:var(--color-snow);
-    border-radius:var(--radius-full);padding:6px 8px;font-size:11px;font-weight:500;
-  }
+  .product .new.lime{background:var(--lime);color:var(--forest);}
+  .product h3{font-size:24px;font-weight:350;margin:14px 0 6px;letter-spacing:-.48px;}
+  .product .use{font-size:14px;color:rgba(252,252,247,.65);margin:0 0 16px;font-weight:300;}
+  .product .row{display:flex;align-items:center;justify-content:space-between;}
+  .product .price{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;}
 
-  /* ---- Science / feature section ---- */
-  .science-section{padding:80px 0;}
-  .science-grid{display:grid;grid-template-columns:1fr;gap:56px;align-items:center;}
-  @media (min-width:900px){ .science-grid{grid-template-columns:1fr 1fr;} }
-  .science-grid.reverse{direction:rtl;}
-  .science-grid.reverse > *{direction:ltr;}
-  .science-copy h2{font-size:clamp(28px,4vw,36px);font-weight:350;letter-spacing:-0.02em;margin:0 0 16px;}
-  .science-copy p{font-size:16px;line-height:1.6;color:var(--color-forest);margin:0 0 24px;max-width:46ch;}
-  .science-illustration{
-    border-radius:var(--radius-large);overflow:hidden;aspect-ratio:1/1;
+  /* science */
+  .science{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center;padding:128px 0;}
+  @media(max-width:900px){.science{grid-template-columns:1fr;gap:40px;padding:96px 0;}}
+  .science .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--eucalyptus);display:block;margin-bottom:20px;}
+  .science p{color:var(--pewter);font-size:17px;font-weight:400;max-width:50ch;}
+  .science-img{position:relative;}
+  .science-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:32px;}
+  .science-img .glass{
+    position:absolute;right:-14px;bottom:-26px;background:rgba(238,238,233,.75);
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border-radius:16px;padding:20px 24px;box-shadow:none;max-width:250px;
   }
-  .science-illustration img{width:100%;height:100%;object-fit:cover;}
+  .science-img .glass b{font-family:var(--mono);font-size:22px;font-weight:500;display:block;line-height:1;}
+  .science-img .glass span{font-size:13px;color:var(--pewter);}
+  .facts{list-style:none;margin:32px 0 0;padding:0;}
+  .facts li{
+    display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--stone);font-size:15px;
+  }
+  .facts .n{font-family:var(--mono);font-size:12px;color:var(--eucalyptus);flex:none;}
 
-  .feature-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
-  @media (max-width:820px){ .feature-cards{grid-template-columns:1fr;} }
-  .feature-card{
-    background:var(--color-warm-stone);border-radius:var(--radius-cards);padding:28px;
+  /* ritual steps */
+  .ritual{background:var(--stone);padding:112px 0;}
+  .ritual h2{margin-bottom:56px;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step;}
+  @media(max-width:820px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--snow);border-radius:16px;padding:32px 28px;transition:transform .35s var(--ease);}
+  .step:hover{transform:translateY(-6px);}
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-family:var(--mono);font-size:13px;color:var(--eucalyptus);display:block;margin-bottom:20px;
   }
-  .feature-card .num{font-family:var(--font-mono);font-size:12px;color:var(--color-sage);margin-bottom:16px;display:block;}
-  .feature-card h3{font-size:20px;font-weight:500;margin:0 0 10px;}
-  .feature-card p{font-size:14px;line-height:1.6;color:var(--color-pewter);margin:0;}
+  .step h3{font-size:22px;font-weight:350;margin:0 0 10px;letter-spacing:-.02em;}
+  .step p{font-size:14px;color:var(--pewter);margin:0;}
 
-  /* ---- Quiz / capture band ---- */
-  .capture{
-    background:var(--color-forest);color:var(--color-snow);border-radius:var(--radius-large);
-    padding:56px 40px;margin:80px 0;text-align:center;
+  /* quote + cta */
+  .quote{padding:128px 24px;text-align:center;}
+  .quote blockquote{
+    font-size:clamp(24px,3vw,34px);font-weight:300;line-height:1.35;letter-spacing:-.015em;
+    max-width:30ch;margin:0 auto 24px;
   }
-  .capture h2{font-size:clamp(28px,4vw,36px);font-weight:350;letter-spacing:-0.02em;margin:0 0 16px;}
-  .capture p{font-size:16px;color:rgba(252,252,247,0.75);margin:0 0 28px;}
-  .capture-form{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
-  .capture-form input{
-    flex:1;min-width:220px;background:transparent;border:1.5px solid var(--color-snow);
-    border-radius:8px;color:var(--color-snow);padding:14px 16px;font-size:14px;font-family:inherit;
-  }
-  .capture-form input::placeholder{color:rgba(252,252,247,0.6);}
+  .quote blockquote mark{background:var(--lime);padding:0 6px;border-radius:6px;}
+  .quote cite{font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pewter);}
 
-  /* ---- Footer ---- */
-  footer{padding:56px 0 32px;border-top:1px solid var(--color-warm-stone);}
-  .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:40px;}
-  @media (max-width:700px){ .footer-grid{grid-template-columns:1fr 1fr;} }
-  .footer-grid h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--color-pewter);margin:0 0 14px;font-weight:500;}
-  .footer-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-  .footer-grid a{font-size:14px;}
-  .footer-grid a:hover{color:var(--color-sage);}
-  .footer-bottom{
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-    font-size:13px;color:var(--color-pewter);border-top:1px solid var(--color-warm-stone);padding-top:24px;
-  }
+  .cta-dark{background:var(--forest);color:var(--snow);padding:112px 24px;text-align:center;}
+  .cta-dark h2{max-width:22ch;margin:0 auto 20px;}
+  .cta-dark p{color:rgba(252,252,247,.7);max-width:44ch;margin:0 auto 36px;font-weight:300;}
+
+  footer{padding:48px 0;font-size:13px;color:var(--pewter);}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer a:hover{color:var(--forest);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .85s var(--ease),transform .85s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal[data-d="1"]{transition-delay:.1s;}
+  .reveal[data-d="2"]{transition-delay:.2s;}
+  .reveal[data-d="3"]{transition-delay:.3s;}
 
   @media (prefers-reduced-motion: reduce){
-    *{transition:none !important;scroll-behavior:auto !important;}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+    html{scroll-behavior:auto;}
+    body,.reveal,.hero .badge,.hero h1,.hero p,.hero-cta,.hero-img .float{opacity:1;transform:none;animation:none;}
+    .hero-img img{transform:none;}
   }
 </style>
 </head>
 <body>
 
-<div class="promo">Free shipping on subscriptions &nbsp;·&nbsp; <a href="#quiz">Take the 60-second quiz</a></div>
+<div class="promo"><span class="pill">New</span> SP-04 Sleep + Restore is here <span aria-hidden="true">→</span></div>
 
-<nav class="mainnav">
+<nav>
   <div class="wrap nav-inner">
-    <a class="brand" href="#"><span>Spora</span><span class="dot"></span></a>
+    <a class="logo" href="#">spora</a>
     <div class="nav-links">
       <a href="#shop">Shop</a>
       <a href="#science">Science</a>
-      <a href="#learn">Learn</a>
+      <a href="#ritual">Ritual</a>
+      <a href="../index.html" data-transition>← Portfolio</a>
     </div>
-    <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm" href="#" style="display:none" id="signinDesktop">Sign in</a>
-      <a class="btn btn-primary btn-sm" href="#quiz">Get started</a>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-line">Sign in</button>
+      <button class="btn btn-fill">Get started</button>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <span class="code-pill" style="color:var(--color-forest);margin-bottom:20px;display:inline-flex;">DS&#8209;01&reg; DAILY SYNBIOTIC</span>
-      <h1>Daily rituals,<br>backed by science.</h1>
-      <p>Spora blends clinically-studied probiotic and postbiotic strains into a routine you'll actually keep. No fridge, no bloat, no guesswork — just a capsule with a peer-reviewed backstory.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#quiz">Find your formula</a>
-        <a class="btn btn-ghost" href="#science">See the science</a>
+<header class="hero">
+  <div class="hero-txt">
+    <span class="badge">Clinically studied</span>
+    <h1>Small capsules.<br><em>Loud</em> biology.</h1>
+    <p>Four daily formulas built on strains and doses that survived peer review — not marketing review. One ritual, sealed under glass.</p>
+    <div class="hero-cta">
+      <button class="btn btn-fill">Take the quiz</button>
+      <a class="arrow-link" href="#shop">Shop all <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1200&auto=format&fit=crop" alt="Sunlight through green leaves" fetchpriority="high">
+    <div class="float"><b>93% felt the difference</b><span>in the 12-week SP-01 observational study, n=412</span></div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Third-party tested</span><span>No proprietary blends</span><span>Doses disclosed to the mg</span><span>Vegan capsules</span><span>Carbon-neutral shipping</span>
+    <span>Third-party tested</span><span>No proprietary blends</span><span>Doses disclosed to the mg</span><span>Vegan capsules</span><span>Carbon-neutral shipping</span>
+  </div>
+</div>
+
+<main>
+  <section class="dark" id="shop">
+    <div class="wrap">
+      <div class="dark-head reveal">
+        <div>
+          <span class="code-pill" style="margin-bottom:18px">The system</span>
+          <h2 style="margin-top:16px">One formula for every<br>hour of the day</h2>
+        </div>
+        <a class="arrow-link" href="#">Shop all <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="products">
+        <article class="product reveal">
+          <span class="code-pill">SP-01®</span>
+          <div class="ph">
+            <span class="new lime">Bestseller</span>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=600&auto=format&fit=crop" alt="SP-01 Daily Synbiotic capsules">
+          </div>
+          <h3>Daily Synbiotic</h3>
+          <p class="use">Gut · immunity · 24 strains</p>
+          <div class="row"><button class="btn btn-ghost">Shop now</button><span class="price">$49 / mo</span></div>
+        </article>
+        <article class="product reveal" data-d="1">
+          <span class="code-pill">SP-02™</span>
+          <div class="ph">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?q=80&w=600&auto=format&fit=crop" alt="SP-02 Morning Focus supplement jar">
+          </div>
+          <h3>Morning Focus</h3>
+          <p class="use">Clarity · energy · no crash</p>
+          <div class="row"><button class="btn btn-ghost">Shop now</button><span class="price">$42 / mo</span></div>
+        </article>
+        <article class="product reveal" data-d="2">
+          <span class="code-pill">SP-03™</span>
+          <div class="ph">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=600&auto=format&fit=crop" alt="SP-03 Daily Greens botanical blend">
+          </div>
+          <h3>Daily Greens</h3>
+          <p class="use">75 botanicals · one scoop</p>
+          <div class="row"><button class="btn btn-ghost">Shop now</button><span class="price">$54 / mo</span></div>
+        </article>
+        <article class="product reveal" data-d="3">
+          <span class="code-pill">SP-04™</span>
+          <div class="ph">
+            <span class="new">New</span>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=600&auto=format&fit=crop" alt="SP-04 Sleep and Restore evening ritual">
+          </div>
+          <h3>Sleep + Restore</h3>
+          <p class="use">Deep sleep · next-day calm</p>
+          <div class="row"><button class="btn btn-ghost">Shop now</button><span class="price">$46 / mo</span></div>
+        </article>
       </div>
     </div>
-    <div class="hero-image">
-      <img src="https://picsum.photos/seed/spora-hero/900/1100" alt="Frosted glass supplement jar on a wooden counter in natural light" loading="lazy">
+  </section>
+
+  <section class="science wrap" id="science">
+    <div class="science-img reveal">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1000&auto=format&fit=crop" alt="Scientist working in a laboratory">
+      <div class="glass"><b>2×</b><span>double-blind placebo-controlled trials completed on SP-01</span></div>
+    </div>
+    <div class="reveal" data-d="1">
+      <span class="kicker">The science</span>
+      <h2>We publish what<br>others footnote</h2>
+      <p>Every strain is listed with its clinical dose, every study linked from the label. If the evidence changes, so does the formula — and we write about it publicly.</p>
+      <ul class="facts">
+        <li><span class="n">01</span>24 strains, each disclosed to the milligram</li>
+        <li><span class="n">02</span>Capsule-in-capsule delivery survives stomach acid</li>
+        <li><span class="n">03</span>Batch-level heavy-metal and purity reports online</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ritual" id="ritual">
+    <div class="wrap">
+      <h2 class="reveal">A ritual that takes<br>eleven seconds</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Arrives monthly</h3><p>Refills land in a home-compostable pouch, timed to your first delivery. No decisions to re-make.</p></div>
+        <div class="step reveal" data-d="1"><h3>Lives on the counter</h3><p>The glass jar is the reminder. Refill it once a month, keep it forever — we never ship new glass.</p></div>
+        <div class="step reveal" data-d="2"><h3>Works quietly</h3><p>Track how you feel in the journal card each pouch ships with. Most people notice week three.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="reveal">
+      <blockquote>“Spora is the first supplement brand whose label reads like a <mark>methods section</mark> — and whose site reads like a poem.”</blockquote>
+      <cite>Wellness Quarterly · 2026</cite>
+    </div>
+  </section>
+
+  <section class="cta-dark">
+    <div class="reveal">
+      <h2>Start with the quiz.<br>Stay for the biology.</h2>
+      <p>Two minutes of questions, one formula recommendation, zero spam. Cancel any month.</p>
+      <button class="btn btn-ghost">Take the quiz</button>
     </div>
   </section>
 </main>
 
-<section class="dark-section" id="shop">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Four formulas, one system</h2>
-      <p>Each product is named for what it does and dosed for what your body needs, morning through night.</p>
-    </div>
-    <div class="product-grid">
-      <article class="product-card">
-        <span class="code-pill">DS&#8209;01&reg;</span>
-        <div class="p-image" style="position:relative;">
-          <span class="badge-tag">New</span>
-          <img src="https://picsum.photos/seed/spora-ds01/500/500" alt="DS-01 Daily Synbiotic jar" loading="lazy">
-        </div>
-        <h3 class="p-name">Daily Synbiotic</h3>
-        <div class="p-price">$49.99 / month</div>
-        <a class="btn btn-ghost-inverse btn-sm" href="#">Shop now</a>
-      </article>
-      <article class="product-card">
-        <span class="code-pill">AM&#8209;02&trade;</span>
-        <div class="p-image"><img src="https://picsum.photos/seed/spora-am02/500/500" alt="AM-02 Energy Boost jar" loading="lazy"></div>
-        <h3 class="p-name">Energy + Focus</h3>
-        <div class="p-price">$44.99 / month</div>
-        <a class="btn btn-ghost-inverse btn-sm" href="#">Shop now</a>
-      </article>
-      <article class="product-card">
-        <span class="code-pill">DM&#8209;02&trade;</span>
-        <div class="p-image"><img src="https://picsum.photos/seed/spora-dm02/500/500" alt="DM-02 Daily Multivitamin jar" loading="lazy"></div>
-        <h3 class="p-name">Daily Multivitamin</h3>
-        <div class="p-price">$34.99 / month</div>
-        <a class="btn btn-ghost-inverse btn-sm" href="#">Shop now</a>
-      </article>
-      <article class="product-card">
-        <span class="code-pill">PM&#8209;02&trade;</span>
-        <div class="p-image"><img src="https://picsum.photos/seed/spora-pm02/500/500" alt="PM-02 Sleep and Restore jar" loading="lazy"></div>
-        <h3 class="p-name">Sleep + Restore</h3>
-        <div class="p-price">$39.99 / month</div>
-        <a class="btn btn-ghost-inverse btn-sm" href="#">Shop now</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="wrap science-section" id="science">
-  <div class="science-grid">
-    <div class="science-copy">
-      <h2>Formulated with clinical-grade strains</h2>
-      <p>Every Spora formula is built from strains studied in randomized, placebo-controlled trials — not proprietary blends hiding behind a label. We publish our dosages and our data.</p>
-      <a class="btn btn-ghost" href="#">Read the whitepaper</a>
-    </div>
-    <div class="science-illustration">
-      <img src="https://picsum.photos/seed/spora-science/800/800" alt="Macro photograph of botanical branching structure" loading="lazy">
-    </div>
-  </div>
-
-  <div class="feature-cards">
-    <div class="feature-card">
-      <span class="num">01 / Sourced</span>
-      <h3>Third-party tested</h3>
-      <p>Every batch is verified by an independent lab for potency and purity before it ships.</p>
-    </div>
-    <div class="feature-card">
-      <span class="num">02 / Studied</span>
-      <h3>24 published trials</h3>
-      <p>Our strain library is backed by peer-reviewed research, not internal marketing claims.</p>
-    </div>
-    <div class="feature-card">
-      <span class="num">03 / Sustained</span>
-      <h3>Recyclable glass</h3>
-      <p>Refill pouches cut plastic waste by 68% compared to a new bottle every month.</p>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="capture" id="quiz">
-    <h2>Not sure where to start?</h2>
-    <p>Take our 60-second quiz and we'll match you to a formula.</p>
-    <form class="capture-form" onsubmit="return false;">
-      <label for="quizEmail" class="visually-hidden">Email address</label>
-      <input id="quizEmail" type="email" placeholder="Email address" required>
-      <button class="btn btn-primary" type="submit" style="background:var(--color-lime);color:var(--color-forest);">Start quiz</button>
-    </form>
-  </div>
-</div>
-
 <footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <h4>Shop</h4>
-        <ul><li><a href="#shop">Daily Synbiotic</a></li><li><a href="#shop">Energy + Focus</a></li><li><a href="#shop">Sleep + Restore</a></li></ul>
-      </div>
-      <div>
-        <h4>Learn</h4>
-        <ul><li><a href="#science">The science</a></li><li><a href="#">Ingredient library</a></li><li><a href="#">Clinical trials</a></li></ul>
-      </div>
-      <div>
-        <h4>Support</h4>
-        <ul><li><a href="#">FAQ</a></li><li><a href="#">Contact us</a></li><li><a href="#">Manage subscription</a></li></ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Spora Labs — demo concept for portfolio purposes.</span>
-      <span>Design tokens: Raleway · #1c3a13 · #d3fa99</span>
-    </div>
+  <div class="wrap foot-inner">
+    <a class="logo" href="#" style="font-size:18px">spora</a>
+    <span>© 2026 Spora Labs — portfolio concept, not a real brand</span>
+    <a href="../index.html" data-transition>← Back to portfolio</a>
   </div>
 </footer>
 
+<script>
+  requestAnimationFrame(()=>document.body.classList.add('is-loaded'));
+  document.querySelectorAll('a[data-transition]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();document.body.classList.add('is-leaving');
+      setTimeout(()=>location.href=a.href,300);
+    });
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>

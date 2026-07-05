@@ -3,481 +3,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halo Cycles — Ride into the void</title>
-<meta name="description" content="Halo Cycles is a direct-to-consumer bike brand: carbon road, gravel and e-bikes on a dark, typography-driven storefront.">
+<title>Halo Cycles — Ride the void</title>
+<meta name="description" content="Halo Cycles is a direct-to-consumer e-bike brand concept: pure black canvas, one violet accent, monumental typography.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --color-void:#000000;
-    --color-bone:#ffffff;
-    --color-ash:#9a9a9a;
-    --color-silver:#bdbdbd;
-    --color-iris:#8052ff;
-    --color-saffron:#ffb829;
-    --color-verdant:#15846e;
-    --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --radius:24px;
-    --radius-full:9999px;
-    --max-width:1280px;
+    --void:#000000;
+    --white:#ffffff;
+    --ash:#9a9a9a;
+    --silver:#bdbdbd;
+    --iris:#8052ff;
+    --saffron:#ffb829;
+    --verdant:#15846e;
+    --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0;background:var(--color-void);color:var(--color-bone);
-    font-family:var(--font-sans);font-weight:400;-webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    margin:0;background:var(--void);color:var(--white);
+    font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    opacity:0;transition:opacity .45s ease;
   }
-  img{max-width:100%;display:block;}
-  a{color:inherit;text-decoration:none;}
-  button{font-family:inherit;cursor:pointer;}
-  .wrap{max-width:var(--max-width);margin:0 auto;padding:0 24px;}
-  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  body.is-loaded{opacity:1;}
+  body.is-leaving{opacity:0;transition:opacity .3s ease;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;cursor:pointer;}
+  button{cursor:pointer;font-family:inherit;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px;}
 
-  /* ---- Nav ---- */
-  nav.mainnav{
-    position:sticky;top:0;z-index:50;background:transparent;padding:24px 0;
+  .label{
+    font-size:14px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--saffron);display:block;margin-bottom:20px;
   }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
-  .logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:.01em;}
-  .logo-mark{
-    width:20px;height:20px;
-    background:linear-gradient(135deg,var(--color-iris),var(--color-verdant));
-    clip-path:polygon(50% 0%,100% 100%,0% 100%);
-  }
-  .nav-links{display:none;gap:36px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.025em;}
-  @media (min-width:860px){ .nav-links{display:flex;} }
-  .nav-links a{color:var(--color-ash);transition:color .2s ease;position:relative;}
-  .nav-links a::after{
-    content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--color-bone);
-    transition:width .25s ease;
-  }
-  .nav-links a:hover{color:var(--color-bone);}
-  .nav-links a:hover::after{width:100%;}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    border-radius:var(--radius-full);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.025em;
-    padding:14px 24px;border:0;line-height:1;white-space:nowrap;
-    transition:transform .2s ease, filter .2s ease, background .2s ease;
-  }
-  .btn-primary{background:var(--color-iris);color:#fff;}
-  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-2px);}
-  .btn-primary:active{transform:translateY(0);}
-  .btn-ghost{background:transparent;color:var(--color-bone);padding:14px 4px;}
-  .btn-ghost:hover{color:var(--color-saffron);}
+  .body-copy{font-size:18px;font-weight:200;line-height:1.55;color:var(--silver);}
 
-  /* ---- Hero ---- */
-  .hero{
-    position:relative;padding:60px 0 120px;display:grid;grid-template-columns:1fr;gap:48px;align-items:center;
-    overflow:hidden;
+  /* nav */
+  nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:.02em;}
+  .logo svg{display:block;}
+  .nav-links{display:flex;gap:28px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--white);}
+  @media(max-width:760px){.nav-links{display:none;}}
+  .btn-iris{
+    background:var(--iris);color:#fff;border:0;border-radius:24px;
+    padding:13px 22px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    transition:transform .25s var(--ease), box-shadow .25s ease;
+    box-shadow:0 0 0 rgba(128,82,255,0);
   }
-  @media (min-width:960px){ .hero{grid-template-columns:1.05fr 1fr;padding:40px 0 140px;} }
-  .hero-copy{position:relative;z-index:2;}
-  .eyebrow{
-    display:inline-block;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.35px;
-    color:var(--color-saffron);margin-bottom:18px;
-  }
+  .btn-iris:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(128,82,255,.45);}
+  .btn-iris:active{transform:scale(.97);}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:76px;}
+  #particles{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
   .hero h1{
-    font-size:clamp(44px,7.5vw,96px);line-height:1.02;letter-spacing:-0.03em;font-weight:400;margin:0 0 24px;
+    font-size:clamp(56px,10vw,120px);font-weight:400;line-height:.98;
+    letter-spacing:-.045em;margin:0 0 30px;
   }
-  .hero p.lede{
-    font-size:18px;line-height:1.5;font-weight:200;color:var(--color-bone);max-width:480px;margin:0 0 36px;
+  .hero h1 .dim{color:var(--ash);}
+  .hero .body-copy{max-width:46ch;margin-bottom:38px;}
+  .hero .label,.hero h1,.hero .body-copy,.hero .cta-row{opacity:0;transform:translateY(28px);}
+  body.is-loaded .hero .label{animation:rise .8s var(--ease) .15s forwards;}
+  body.is-loaded .hero h1{animation:rise .9s var(--ease) .3s forwards;}
+  body.is-loaded .hero .body-copy{animation:rise .9s var(--ease) .5s forwards;}
+  body.is-loaded .hero .cta-row{animation:rise .9s var(--ease) .65s forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  .cta-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .ghost-link{font-size:14px;color:var(--ash);display:inline-flex;align-items:center;gap:8px;transition:color .2s;}
+  .ghost-link:hover{color:var(--white);}
+  .ghost-link svg{transition:transform .3s var(--ease);}
+  .ghost-link:hover svg{transform:translateX(4px);}
+  .hero-visual{position:relative;}
+  .hero-visual img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;
+    opacity:0;transform:translateY(30px) rotate(1.5deg);
   }
-  .hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
-
-  .hero-visual{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;z-index:1;}
-  .hero-visual canvas{position:absolute;inset:-20%;width:140%;height:140%;pointer-events:none;}
-  .hero-visual img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:var(--radius);z-index:1;
-    transition:transform .4s ease;}
-
-  /* ---- Reveal on scroll ---- */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in{opacity:1;transform:translateY(0);}
-  .reveal-stagger > *{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
-  .reveal-stagger.in > *{opacity:1;transform:translateY(0);}
-  .reveal-stagger.in > *:nth-child(1){transition-delay:.05s;}
-  .reveal-stagger.in > *:nth-child(2){transition-delay:.15s;}
-  .reveal-stagger.in > *:nth-child(3){transition-delay:.25s;}
-
-  /* ---- Section headline block ---- */
-  .section{padding:96px 0;}
-  .section-label{
-    display:inline-block;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.35px;
-    color:var(--color-saffron);margin-bottom:16px;
+  body.is-loaded .hero-visual img{animation:rise-img 1.1s var(--ease) .45s forwards;}
+  @keyframes rise-img{to{opacity:1;transform:none;}}
+  .hero-visual .chip{
+    position:absolute;left:-18px;bottom:34px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:14px 20px;
+    font-size:13px;color:var(--silver);
+    opacity:0;transform:translateY(16px);
   }
+  body.is-loaded .hero-visual .chip{animation:rise .8s var(--ease) 1s forwards;}
+  .hero-visual .chip b{color:var(--white);font-weight:600;display:block;font-size:15px;}
 
-  /* ---- Zigzag product rows ---- */
-  .product-row{
-    display:grid;grid-template-columns:1fr;gap:40px;align-items:center;padding:56px 0;
+  /* marquee */
+  .marquee{border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;padding:20px 0;}
+  .marquee-track{display:flex;gap:64px;width:max-content;animation:mq 30s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  @keyframes mq{to{transform:translateX(-50%);}}
+  .marquee span{font-size:14px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ash);white-space:nowrap;display:flex;align-items:center;gap:64px;}
+  .marquee span::after{content:'▲';font-size:9px;color:var(--iris);}
+
+  /* lineup */
+  section{padding:130px 0 0;}
+  .sec-intro{max-width:640px;margin-bottom:64px;}
+  h2{font-size:clamp(38px,5.5vw,64px);font-weight:400;letter-spacing:-.035em;line-height:1.05;margin:0 0 22px;}
+  .bikes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media(max-width:900px){.bikes{grid-template-columns:1fr;}}
+  .bike{border-radius:24px;overflow:hidden;position:relative;}
+  .bike .ph{aspect-ratio:4/5;overflow:hidden;border-radius:24px;position:relative;}
+  .bike .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .8s ease;filter:grayscale(.25) contrast(1.05);}
+  .bike:hover .ph img{transform:scale(1.06);filter:grayscale(0) contrast(1.05);}
+  .bike .tag{
+    position:absolute;top:18px;left:18px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16);
+    color:var(--white);border-radius:9999px;padding:7px 13px;
   }
-  @media (min-width:900px){ .product-row{grid-template-columns:1fr 1fr;gap:64px;} }
-  .product-row.reverse .product-visual{order:2;}
-  @media (min-width:900px){ .product-row.reverse .product-copy{order:2;} .product-row.reverse .product-visual{order:1;} }
-  .product-visual{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/4;}
-  .product-visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
-  .product-visual:hover img{transform:scale(1.04);}
-  .product-copy h2{font-size:clamp(32px,4.5vw,48px);font-weight:400;letter-spacing:-1.68px;margin:0 0 14px;}
-  .product-price{font-size:24px;color:var(--color-saffron);font-weight:400;margin:0 0 18px;}
-  .product-copy p.desc{font-size:18px;font-weight:200;color:var(--color-silver);max-width:440px;line-height:1.55;margin:0 0 28px;}
-  .product-specs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
-  .spec-tag{
-    border:1px solid rgba(255,255,255,0.16);border-radius:var(--radius-full);
-    padding:6px 14px;font-size:12px;color:var(--color-ash);letter-spacing:.02em;
+  .bike .tag.iris{background:var(--iris);border-color:var(--iris);}
+  .bike .info{padding:22px 6px 0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .bike h3{font-size:26px;font-weight:400;letter-spacing:-.02em;margin:0;}
+  .bike .price{font-size:15px;color:var(--saffron);font-weight:600;white-space:nowrap;}
+  .bike .spec{padding:8px 6px 0;font-size:14px;font-weight:200;color:var(--ash);}
+
+  /* tech split */
+  .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  @media(max-width:900px){.tech-grid{grid-template-columns:1fr;}}
+  .tech-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;filter:grayscale(.2);}
+  .spec-list{list-style:none;margin:36px 0 0;padding:0;}
+  .spec-list li{
+    display:flex;justify-content:space-between;gap:20px;padding:18px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;
   }
-  .product-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+  .spec-list li span:first-child{color:var(--ash);font-weight:200;}
+  .spec-list li span:last-child{font-weight:600;font-variant-numeric:tabular-nums;}
 
-  /* ---- Feature strip ---- */
-  .feature-grid{display:grid;grid-template-columns:1fr;gap:48px;}
-  @media (min-width:800px){ .feature-grid{grid-template-columns:repeat(3,1fr);} }
-  .feature h3{font-size:24px;font-weight:400;letter-spacing:-0.48px;margin:0 0 12px;}
-  .feature p{font-size:18px;font-weight:200;color:var(--color-silver);line-height:1.55;margin:0;}
-  .feature .num{font-size:12px;color:var(--color-iris);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:14px;}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center;}
+  @media(max-width:700px){.stats{grid-template-columns:1fr;}}
+  .stat b{font-size:clamp(48px,6vw,84px);font-weight:400;letter-spacing:-.04em;display:block;line-height:1;}
+  .stat b em{font-style:normal;color:var(--iris);}
+  .stat span{font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ash);display:block;margin-top:14px;}
 
-  /* ---- Testimonial carousel ---- */
-  .carousel{position:relative;max-width:760px;margin:0 auto;text-align:center;min-height:220px;}
-  .slide{
-    position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:opacity .5s ease, transform .5s ease;
-    pointer-events:none;
-  }
-  .slide.active{opacity:1;transform:translateY(0);pointer-events:auto;position:relative;}
-  .slide blockquote{font-size:clamp(20px,3vw,28px);font-weight:400;letter-spacing:-0.02em;margin:0 0 24px;line-height:1.35;}
-  .slide .who{font-size:14px;color:var(--color-ash);text-transform:uppercase;letter-spacing:.05em;}
-  .slide .who span{color:var(--color-iris);}
-  .dots{display:flex;justify-content:center;gap:10px;margin-top:36px;}
-  .dot{
-    width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);border:0;padding:0;
-    transition:background .2s ease, transform .2s ease;
-  }
-  .dot.active{background:var(--color-iris);transform:scale(1.3);}
+  /* cta */
+  .cta{padding:150px 0;text-align:center;}
+  .cta h2{max-width:18ch;margin:0 auto 26px;}
+  .cta h2 em{font-style:normal;color:var(--iris);}
+  .cta .body-copy{max-width:44ch;margin:0 auto 40px;}
 
-  /* ---- CTA band ---- */
-  .cta-band{padding:120px 0;text-align:center;}
-  .cta-band h2{font-size:clamp(36px,6vw,64px);font-weight:400;letter-spacing:-0.03em;margin:0 0 28px;max-width:16ch;margin-left:auto;margin-right:auto;}
-  .cta-band-actions{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;}
+  footer{border-top:1px solid rgba(255,255,255,.1);padding:44px 0;font-size:13px;color:var(--ash);}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer a:hover{color:var(--white);}
 
-  /* ---- Footer ---- */
-  footer{padding:56px 0 40px;}
-  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center;}
-  .footer-links{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--color-ash);}
-  .footer-links a{transition:color .2s ease;}
-  .footer-links a:hover{color:var(--color-bone);}
-  .footer-note{font-size:13px;color:var(--color-ash);margin-top:32px;max-width:60ch;}
-
-  /* ---- Toast ---- */
-  .toast{
-    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
-    background:var(--color-iris);color:#fff;padding:14px 22px;border-radius:var(--radius-full);
-    font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease;
-    z-index:100;
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0);}
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .85s var(--ease),transform .85s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal[data-d="1"]{transition-delay:.12s;}
+  .reveal[data-d="2"]{transition-delay:.24s;}
 
   @media (prefers-reduced-motion: reduce){
-    *{transition:none !important;scroll-behavior:auto !important;}
-    .reveal, .reveal-stagger > *{opacity:1 !important;transform:none !important;}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+    html{scroll-behavior:auto;}
+    body,.reveal,.hero .label,.hero h1,.hero .body-copy,.hero .cta-row,.hero-visual img,.hero-visual .chip{opacity:1;transform:none;animation:none;}
+    #particles{display:none;}
   }
 </style>
 </head>
 <body>
 
-<nav class="mainnav">
+<nav>
   <div class="wrap nav-inner">
-    <a class="logo" href="#top"><span class="logo-mark"></span>Halo</a>
+    <a class="logo" href="#">
+      <svg width="18" height="16" viewBox="0 0 18 16"><path d="M9 0 18 16H0Z" fill="#8052ff"/></svg>
+      Halo Cycles
+    </a>
     <div class="nav-links">
-      <a href="#bikes">Bikes</a>
-      <a href="#story">Story</a>
-      <a href="#riders">Riders</a>
+      <a href="#lineup">Lineup</a>
+      <a href="#tech">Tech</a>
+      <a href="../index.html" data-transition>← Portfolio</a>
     </div>
-    <a class="btn btn-primary" href="#bikes">Shop bikes</a>
+    <button class="btn-iris">Book a test ride</button>
   </div>
 </nav>
 
-<header class="hero wrap" id="top">
-  <div class="hero-copy reveal">
-    <span class="eyebrow">2026 lineup</span>
-    <h1>Ride into<br>the void.</h1>
-    <p class="lede">Halo builds carbon road, gravel and e-bikes for riders who want less noise and more distance. One frame platform, tuned three ways — designed, tested and shipped direct, no dealer markup.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#bikes">Explore bikes</a>
-      <a class="btn btn-ghost" href="#story">Our story →</a>
+<header class="hero">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">E-bikes · Direct to rider</span>
+      <h1>Ride<br>the <span class="dim">void.</span></h1>
+      <p class="body-copy">Halo builds carbon e-bikes that vanish beneath you — 14.9 kg, a silent 250 W hub, and range that outlasts the city. No dealers. No markup. No noise.</p>
+      <div class="cta-row">
+        <button class="btn-iris">Configure yours</button>
+        <a class="ghost-link" href="#lineup">See the lineup
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5h14M10 1l4 4-4 4"/></svg>
+        </a>
+      </div>
     </div>
-  </div>
-  <div class="hero-visual reveal">
-    <canvas id="particleCanvas" aria-hidden="true"></canvas>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Rennrad_Racing_Bicycle_noBG.jpg" alt="Modern carbon-frame road racing bicycle" loading="eager">
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?q=80&w=900&auto=format&fit=crop" alt="Road bike leaning against a dark wall" fetchpriority="high">
+      <div class="chip"><b>Halo One · 87 km left</b>Battery 92% — charged in 2h 40m</div>
+    </div>
   </div>
 </header>
 
-<section class="section wrap" id="bikes">
-  <span class="section-label reveal">The lineup</span>
-
-  <div class="product-row reveal">
-    <div class="product-visual">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Orbea_carbon_TT_bike.JPG" alt="Orbea carbon aero time-trial road bike" loading="lazy">
-    </div>
-    <div class="product-copy">
-      <h2>Aero — road</h2>
-      <div class="product-price">$3,200</div>
-      <p class="desc">Full-carbon aero frame, hidden cable routing and a geometry tuned for long tempo rides. Built for riders chasing personal bests, not podiums.</p>
-      <div class="product-specs">
-        <span class="spec-tag">Carbon frame</span>
-        <span class="spec-tag">Hydraulic disc</span>
-        <span class="spec-tag">7.9kg</span>
-      </div>
-      <div class="product-actions">
-        <button class="btn btn-primary add-to-cart" data-name="Halo Aero">Add to cart</button>
-        <a class="btn btn-ghost" href="#">View specs →</a>
-      </div>
-    </div>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>14.9 kg full carbon</span><span>120 km range</span><span>2 year battery warranty</span><span>Ships in 5 days</span><span>App-free by design</span>
+    <span>14.9 kg full carbon</span><span>120 km range</span><span>2 year battery warranty</span><span>Ships in 5 days</span><span>App-free by design</span>
   </div>
+</div>
 
-  <div class="product-row reverse reveal">
-    <div class="product-visual">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Look_765_Gravel_Bicycle.jpg" alt="Look 765 gravel bicycle on a photo stand" loading="lazy">
+<main>
+  <section id="lineup" class="wrap">
+    <div class="sec-intro reveal">
+      <span class="label">The lineup</span>
+      <h2>Three bikes.<br>Zero compromises.</h2>
     </div>
-    <div class="product-copy">
-      <h2>Trail — gravel</h2>
-      <div class="product-price">$2,850</div>
-      <p class="desc">Wider tire clearance, a more relaxed geometry and mounts for everything. Trail turns fire roads and forgotten trails into the main event.</p>
-      <div class="product-specs">
-        <span class="spec-tag">Alloy frame</span>
-        <span class="spec-tag">700x45c tires</span>
-        <span class="spec-tag">Mechanical disc</span>
-      </div>
-      <div class="product-actions">
-        <button class="btn btn-primary add-to-cart" data-name="Halo Trail">Add to cart</button>
-        <a class="btn btn-ghost" href="#">View specs →</a>
-      </div>
+    <div class="bikes">
+      <article class="bike reveal">
+        <div class="ph">
+          <span class="tag iris">Bestseller</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=800&auto=format&fit=crop" alt="Halo One commuter bike against a green wall">
+        </div>
+        <div class="info"><h3>Halo One</h3><div class="price">from $2,890</div></div>
+        <p class="spec">Urban commuter · 90 km range · belt drive, zero maintenance</p>
+      </article>
+      <article class="bike reveal" data-d="1">
+        <div class="ph">
+          <span class="tag">New</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?q=80&w=800&auto=format&fit=crop" alt="Halo Gravel bike leaning on a wall">
+        </div>
+        <div class="info"><h3>Halo Gravel</h3><div class="price">from $3,450</div></div>
+        <p class="spec">All-road · 120 km range · 45 mm clearance for the rough stuff</p>
+      </article>
+      <article class="bike reveal" data-d="2">
+        <div class="ph">
+          <span class="tag">Limited</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?q=80&w=800&auto=format&fit=crop" alt="Halo Aero performance bike at speed">
+        </div>
+        <div class="info"><h3>Halo Aero</h3><div class="price">from $4,980</div></div>
+        <p class="spec">Performance road · 13.1 kg · the assist you feel, never hear</p>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <div class="product-row reveal">
-    <div class="product-visual">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Cowboy_3_pedelec.jpg" alt="Cowboy 3 pedelec electric bicycle" loading="lazy">
-    </div>
-    <div class="product-copy">
-      <h2>Volt — e-bike</h2>
-      <div class="product-price">$4,400</div>
-      <p class="desc">A 250W mid-drive motor and a 60km range, hidden inside a frame that still looks like a bike. Volt is the commute that makes you want a longer commute.</p>
-      <div class="product-specs">
-        <span class="spec-tag">250W motor</span>
-        <span class="spec-tag">60km range</span>
-        <span class="spec-tag">Belt drive</span>
+  <section id="tech" class="wrap">
+    <div class="tech-grid">
+      <div class="reveal">
+        <span class="label">The drive</span>
+        <h2>Engineering you'll forget is there</h2>
+        <p class="body-copy">The Halo hub reads your cadence 1,000 times a second and answers with exactly the push you needed — nothing more. It's the difference between riding an e-bike and just being stronger.</p>
+        <ul class="spec-list">
+          <li><span>Motor</span><span>250 W silent rear hub</span></li>
+          <li><span>Battery</span><span>360 Wh, hidden in the downtube</span></li>
+          <li><span>Charge time</span><span>0–100% in 2 h 40 m</span></li>
+          <li><span>Assist modes</span><span>3 + off, on the top tube</span></li>
+        </ul>
       </div>
-      <div class="product-actions">
-        <button class="btn btn-primary add-to-cart" data-name="Halo Volt">Add to cart</button>
-        <a class="btn btn-ghost" href="#">View specs →</a>
+      <div class="reveal" data-d="1">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=900&auto=format&fit=crop" alt="Close-up of bicycle drivetrain detail">
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section wrap" id="story">
-  <span class="section-label reveal">Why halo</span>
-  <div class="feature-grid reveal-stagger">
-    <div class="feature">
-      <span class="num">01</span>
-      <h3>Direct, not dealer</h3>
-      <p>We sell straight from the workshop to your door, so the margin that used to fund a showroom goes into the frame instead.</p>
+  <section class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b><em data-count="120">0</em> km</b><span>Max range</span></div>
+      <div class="stat reveal" data-d="1"><b><em data-count="14.9" data-dec="1">0</em> kg</b><span>Full-carbon weight</span></div>
+      <div class="stat reveal" data-d="2"><b><em data-count="38">0</em> dB</b><span>Motor at full assist</span></div>
     </div>
-    <div class="feature">
-      <span class="num">02</span>
-      <h3>One platform, tuned three ways</h3>
-      <p>Aero, Trail and Volt share a carbon layup and testing program — the differences are deliberate, not accidental.</p>
-    </div>
-    <div class="feature">
-      <span class="num">03</span>
-      <h3>2-year everything warranty</h3>
-      <p>Frame, motor and drivetrain — covered for two years, with free shipping on any warranty service.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section wrap" id="riders">
-  <span class="section-label reveal">Riders</span>
-  <div class="carousel reveal" id="carousel">
-    <div class="slide active">
-      <blockquote>"Switched from a dealer road bike to the Aero and never looked back — 400km a month and it still feels new."</blockquote>
-      <div class="who">Mara Lindqvist — <span>Aero owner, 14 months</span></div>
+  <section class="cta">
+    <div class="reveal">
+      <h2>The city is quiet<br>at <em>40 km/h.</em></h2>
+      <p class="body-copy">Every Halo ships direct, tuned and charged, with a 30-day open-road return window.</p>
+      <button class="btn-iris">Configure yours</button>
     </div>
-    <div class="slide">
-      <blockquote>"The Trail handled a gravel century in the rain without a single complaint. Mounts for everything, exactly as promised."</blockquote>
-      <div class="who">Devon Okafor — <span>Trail owner, 8 months</span></div>
-    </div>
-    <div class="slide">
-      <blockquote>"Volt replaced my car for anything under 15km. Quiet motor, real range, and it doesn't look like an e-bike."</blockquote>
-      <div class="who">Priya Nair — <span>Volt owner, 5 months</span></div>
-    </div>
-    <div class="dots">
-      <button class="dot active" data-slide="0" aria-label="Show testimonial 1"></button>
-      <button class="dot" data-slide="1" aria-label="Show testimonial 2"></button>
-      <button class="dot" data-slide="2" aria-label="Show testimonial 3"></button>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<section class="cta-band wrap">
-  <h2 class="reveal">Your next ride is a click away.</h2>
-  <div class="cta-band-actions reveal">
-    <a class="btn btn-primary" href="#bikes">Reserve yours</a>
-    <a class="btn btn-ghost" href="mailto:1solutionprod@gmail.com">Talk to a rider advisor →</a>
+<footer>
+  <div class="wrap foot-inner">
+    <a class="logo" href="#" style="font-size:14px">
+      <svg width="14" height="12" viewBox="0 0 18 16"><path d="M9 0 18 16H0Z" fill="#8052ff"/></svg>
+      Halo Cycles
+    </a>
+    <span>© 2026 Halo Cycles — portfolio concept, not a real store</span>
+    <a href="../index.html" data-transition>← Back to portfolio</a>
   </div>
-</section>
-
-<footer class="wrap">
-  <div class="footer-inner">
-    <a class="logo" href="#top"><span class="logo-mark"></span>Halo</a>
-    <div class="footer-links">
-      <a href="#bikes">Bikes</a>
-      <a href="#story">Story</a>
-      <a href="#riders">Riders</a>
-      <a href="mailto:1solutionprod@gmail.com">Contact</a>
-    </div>
-  </div>
-  <p class="footer-note">&copy; 2026 Halo Cycles — demo concept for portfolio purposes, no affiliation with any referenced brand or bicycle manufacturer shown.</p>
-  <p class="footer-note">Photo credits (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Rennrad_Racing_Bicycle_noBG.jpg">GS</a> (CC BY-SA 4.0) ·
-    <a href="https://commons.wikimedia.org/wiki/File:Orbea_carbon_TT_bike.JPG">Keanu</a> (CC BY-SA 3.0) ·
-    <a href="https://commons.wikimedia.org/wiki/File:Look_765_Gravel_Bicycle.jpg">Glory Cycles</a> (CC BY 2.0) ·
-    <a href="https://commons.wikimedia.org/wiki/File:Cowboy_3_pedelec.jpg">Elmschrat</a> (CC BY-SA 4.0)</p>
 </footer>
 
-<div class="toast" id="toast"></div>
-
 <script>
-  // Scroll reveal
-  var revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  // Testimonial carousel
-  var slides = document.querySelectorAll('.slide');
-  var dots = document.querySelectorAll('.dot');
-  var current = 0;
-  function showSlide(i){
-    slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
-    current = i;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
-  }
-  dots.forEach(function(dot, i){
-    dot.addEventListener('click', function(){ showSlide(i); });
-  });
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var carouselTimer;
-  if (!reducedMotion) {
-    carouselTimer = setInterval(function(){
-      showSlide((current + 1) % slides.length);
-    }, 5000);
-    var carouselEl = document.getElementById('carousel');
-    carouselEl.addEventListener('mouseenter', function(){ clearInterval(carouselTimer); });
-    carouselEl.addEventListener('mouseleave', function(){
-      carouselTimer = setInterval(function(){ showSlide((current + 1) % slides.length); }, 5000);
-    });
-  }
-
-  // Add to cart toast
-  var toast = document.getElementById('toast');
-  var toastTimer;
-  document.querySelectorAll('.add-to-cart').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var name = btn.getAttribute('data-name');
-      toast.textContent = name + ' added to cart';
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  requestAnimationFrame(()=>document.body.classList.add('is-loaded'));
+  document.querySelectorAll('a[data-transition]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();document.body.classList.add('is-leaving');
+      setTimeout(()=>location.href=a.href,300);
     });
   });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  // Ambient particle field in hero
+  // count-up
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const el=e.target,end=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now(),dur=1300;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=end.toFixed(dec);return;}
+    (function tick(t){const p=Math.min((t-t0)/dur,1);
+      el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec);
+      if(p<1)requestAnimationFrame(tick);})(t0);
+  }),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+  // triangular particle field (Dala-style constellation)
   (function(){
-    var canvas = document.getElementById('particleCanvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var particles = [];
-    var colors = ['#8052ff', '#ffb829', '#15846e', '#bd7fff', '#5aa9ff'];
-    var w, h, dpr;
-
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv=document.getElementById('particles'),ctx=cv.getContext('2d');
+    const colors=['#8052ff','#ffb829','#15846e','#c084fc','#4f7cff'];
+    let W,H,parts=[];
     function resize(){
-      var rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width; h = rect.height;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      W=cv.width=cv.offsetWidth*devicePixelRatio;
+      H=cv.height=cv.offsetHeight*devicePixelRatio;
     }
-
-    function makeParticles(){
-      var count = Math.min(70, Math.floor((w * h) / 9000));
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          size: 3 + Math.random() * 6,
-          speed: 0.15 + Math.random() * 0.35,
-          angle: Math.random() * Math.PI * 2,
-          rotation: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.01,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          opacity: 0.25 + Math.random() * 0.5
-        });
-      }
-    }
-
-    function drawTriangle(p){
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.strokeStyle = p.color;
-      ctx.globalAlpha = p.opacity;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(0, -p.size);
-      ctx.lineTo(p.size * 0.87, p.size * 0.5);
-      ctx.lineTo(-p.size * 0.87, p.size * 0.5);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function tick(){
-      ctx.clearRect(0, 0, w, h);
-      particles.forEach(function(p){
-        p.y -= p.speed;
-        p.rotation += p.rotSpeed;
-        if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-        drawTriangle(p);
+    resize();addEventListener('resize',resize,{passive:true});
+    const N=Math.min(110,Math.floor(innerWidth/12));
+    for(let i=0;i<N;i++){
+      parts.push({
+        x:Math.random(),y:Math.random(),
+        s:(2+Math.random()*4)*devicePixelRatio,
+        vx:(Math.random()-.5)*.0003,vy:(Math.random()-.5)*.0003,
+        r:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.01,
+        c:colors[i%colors.length],o:.25+Math.random()*.5
       });
-      raf = requestAnimationFrame(tick);
     }
-
-    var raf;
-    function start(){
-      resize();
-      makeParticles();
-      if (raf) cancelAnimationFrame(raf);
-      if (!reducedMotion) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        ctx.clearRect(0, 0, w, h);
-        particles.forEach(drawTriangle);
+    function tri(x,y,s,r){
+      ctx.beginPath();
+      for(let k=0;k<3;k++){
+        const a=r+k*2.094;
+        const px=x+Math.cos(a)*s, py=y+Math.sin(a)*s;
+        k?ctx.lineTo(px,py):ctx.moveTo(px,py);
       }
+      ctx.closePath();
     }
-
-    window.addEventListener('resize', start);
-    start();
+    let visible=true;
+    new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(cv);
+    (function frame(){
+      requestAnimationFrame(frame);
+      if(!visible) return;
+      ctx.clearRect(0,0,W,H);
+      for(const p of parts){
+        p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+        if(p.x<0||p.x>1)p.vx*=-1;
+        if(p.y<0||p.y>1)p.vy*=-1;
+        ctx.globalAlpha=p.o;
+        ctx.strokeStyle=p.c;
+        ctx.lineWidth=devicePixelRatio;
+        tri(p.x*W,p.y*H,p.s,p.r);
+        ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    })();
   })();
 </script>
 </body>
